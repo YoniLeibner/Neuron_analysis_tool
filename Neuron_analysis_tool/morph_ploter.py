@@ -209,7 +209,7 @@ def get_parts(sec, color_func, soma_loc, rotation_matrix = np.eye(3), rotation_m
 
             # current_seg_idx+=1
         pos = next_pos
-        pos_2d = next_pos_2d
+        pos_2d = next_pos_2d 
     last_seg_in = False
     for data in res:
         if data['seg'] == segs[-1]:
@@ -246,7 +246,7 @@ def cell_to_points(cell, color_func, rotation_matrix=np.eye(3), rotation_matrix_
     return all_points
 
 
-def plot(ax, all_points, add_nums=False, seg_to_indicate={}, counter=None, diam_factor=None, ignore_soma=False, ignore_axon=False, diam_const=1, diam_min=0):
+def plot(ax, all_points, add_nums=False, seg_to_indicate={}, counter=None, diam_factor=None, ignore_soma=False, ignore_axon=False, check_ignore_axon=True, diam_const=1, diam_min=0):
     """
     plot the morphology and return list of ploted lines and corisponding list of segment so line[i] corespond to seg[i], note that one segment can have multipl lines!!!
     :param ax:
@@ -264,7 +264,7 @@ def plot(ax, all_points, add_nums=False, seg_to_indicate={}, counter=None, diam_
     for sec in all_points:
         if ignore_soma and sec in sec.cell().soma:
             continue
-        if ignore_axon and sec in sec.cell().axon:
+        if check_ignore_axon and ignore_axon and sec in sec.cell().axon:
             continue
         for i in all_points[sec]:
             x=i['x']
@@ -417,7 +417,7 @@ def get_dots(cell, electrical=False, distance=None, more_conductances=None, time
 def plot_morph(cell, color_func, add_nums=False, seg_to_indicate={},
                counter=None, ax=None,
                sec_to_change =None, diam_factor=None, theta=0,
-               ignore_sections=[], ignore_soma=False, ignore_axon=False,
+               ignore_sections=[], ignore_soma=False, ignore_axon=False, check_ignore_axon=True,
                electrical=False, distance=None, more_conductances=None, time=None, dt=1,
                dt_func= lambda x: np.mean(x), diam_const=1, diam_min=0, ido_soma_scatter=False, soma_diam_factor=1):
     """
@@ -501,7 +501,7 @@ def plot_morph(cell, color_func, add_nums=False, seg_to_indicate={},
         if soma_diam< diam_min:
             soma_diam=diam_min
         all_points = electrical_move(all_points, cell, distance)
-    ax, lines, segs = plot(ax, all_points, add_nums=add_nums, seg_to_indicate=seg_to_indicate,counter=counter, diam_factor=diam_factor, ignore_soma=ignore_soma, ignore_axon=ignore_axon, diam_const=diam_const, diam_min=diam_min)
+    ax, lines, segs = plot(ax, all_points, add_nums=add_nums, seg_to_indicate=seg_to_indicate,counter=counter, diam_factor=diam_factor, ignore_soma=ignore_soma, ignore_axon=ignore_axon, check_ignore_axon=check_ignore_axon, diam_const=diam_const, diam_min=diam_min)
     if ignore_soma:
         segs.append(list(cell.soma[0])[len(list(cell.soma[0]))//2])
         c, _ = color_func(segs[-1])

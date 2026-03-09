@@ -268,7 +268,7 @@ class Analyzer:
         self.save_morph_to_swc_helper(f=swc_out, all_points_3d=all_points_3d, sec=self.cell.soma[0], counter=0, parent_counter=-1)
 
     def plot_morph(self, ax=None, seg_to_indicate_dict = {}, diam_factor=None, diam_const=1, diam_min=0, sec_to_change=None,
-                   ignore_sections=[], theta=0, scale=0, scale_text=True, ignore_soma=True, ignore_axon=False, distance=None,
+                   ignore_sections=[], theta=0, scale=0, scale_text=True, ignore_soma=True, ignore_axon=False, check_ignore_axon=True, distance=None,
                    electrical=False, time=None, dt=1, more_conductances_=None, colors=None,
                    dt_func= lambda x: np.mean(x), ido_soma_scatter=False, soma_diam_factor=1):
         """
@@ -305,7 +305,7 @@ class Analyzer:
                                                      ax=ax, diam_factor=diam_factor, diam_const=diam_const,
                                                      diam_min=diam_min, sec_to_change=sec_to_change,
                                                      theta=theta, ignore_sections=ignore_sections,
-                                                     ignore_soma=ignore_soma, ignore_axon=ignore_axon,
+                                                     ignore_soma=ignore_soma, ignore_axon=ignore_axon, check_ignore_axon=check_ignore_axon,
                                                      distance=distance,
                                                      more_conductances=self.more_conductances if more_conductances_ is None else more_conductances_,
                                                      electrical=electrical,
